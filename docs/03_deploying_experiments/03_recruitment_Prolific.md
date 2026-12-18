@@ -13,7 +13,7 @@ Enter the completion URL in the field `completionUrl` when creating your experim
 ```javascript
 export default {
     // Either 'debug', 'directLink' or 'prolific'
-    mode: 'Prolific',
+    mode: 'prolific',
 
     experimentId: 'INSERT_A_NUMBER',
     serverUrl: 'https://magpie-demo.herokuapp.com/',
