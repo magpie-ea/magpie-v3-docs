@@ -23,12 +23,7 @@ Each stage of such a trial can be realized as a slide in magpie.
 Figure 1 from Todd, J., Marois, R. Capacity limit of visual short-term memory in human posterior parietal cortex. Nature 428, 751–754 (2004). <https://doi.org/10.1038/nature02466>
 
 To ease the realization of the most common experimental designs, there are many **built-in screen components** ready for use, allowing the quick assembly of simple experiments. 
-These screens always have 4 slides, which implement:
-
-1. A **pause**
-2. A **fixation** point
-3. **Stimulus** presentation
-4. **Response** collection
+These screens can have up to five phases: an optional pause, fixation point and stimulus presentation, then response collection, then optional feedback.
 
 The duration of these slides and other parameters are freely configurable in these screen components.
 
