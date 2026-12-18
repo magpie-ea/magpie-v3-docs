@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Michael Franke" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Interactive experiments - Magpie manual</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="https://cdn.jsdelivr.net/npm/prismjs@v1.x/themes/prism.css" rel="stylesheet" />
+        <link href="/assets/style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Interactive experiments";
+        var mkdocs_page_input_path = "01_designing_experiments/03_interactive_and iterated_experiments.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Magpie manual
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://reference.magpie-experiments.org/">Reference ➡</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/02_basics/">Basics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/03_vue_js/">Vue.js</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/04_implementation_basics/">Implementation basics</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Designing Experiments</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../00_built-in_screens/">Built-in screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_custom_screens/">Custom screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_independent_variables/">Independent variables</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Interactive experiments</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#creating-a-complex-experiment">Creating a complex experiment</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#collaborators">Collaborators</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#generations">Generations</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#chains">Chains</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#variants">Variants</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-experiment-tuple">The experiment tuple</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#building-interactive-experiments">Building interactive experiments</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#interactivity">Interactivity</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#chat">Chat</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#socket">Socket</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#active-participants">Active participants</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#iterated-experiments">Iterated experiments</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#waiting-for-the-previous-iteration">Waiting for the previous iteration</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#accessing-previous-results">Accessing previous results</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#balancing-randomization">Balancing randomization</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_progress_bar/">Progress bar</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_mouse_and_eye_tracking/">Mouse and eye tracking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_canvas/">Canvas</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_synth/">Synthesizer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_examples/">Examples</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Server app</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../02_using_the_server_app/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../02_using_the_server_app/02_use/">Use</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Deploying experiments</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/01_configuration/">Deploy configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/03_recruitment_Prolific/">Recruitment via Prolific</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/05_hosting_on_github/">Hosting on GitHub</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/04_hosting_on_netlify/">Hosting on Netlify</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Misc</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../04_development/">Development</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../05_about/">About</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Magpie manual</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Designing Experiments</li>
+      <li class="breadcrumb-item active">Interactive experiments</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/edit/master/docs/01_designing_experiments/03_interactive_and iterated_experiments.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="interactive-and-iterated-experiments">Interactive and iterated experiments</h1>
+<p>Interactive experiments allow multiple participants to interact with each other, synchronously as well as asynchronously.</p>
+<h2 id="creating-a-complex-experiment">Creating a complex experiment</h2>
+<p>In order for interactivity to work, the magpie server needs to be aware of the rough structure of the experiment.
+When creating the experiment on the server, we have to select <code>Complex experiment</code> to indicate that there is a dependency
+between different realizations of the same experiment.</p>
+<p>Complex experiments have three defining characteristics:</p>
+<ul>
+<li>Variants</li>
+<li>Chains</li>
+<li>Generations</li>
+<li>Collaborators</li>
+</ul>
+<p><img src="/images/getting_started/complex-experiments.png" />
+An example experiment with 2 collaborators per generation, 3 generations per chain, and 2 groups per variant and 2 variants</p>
+<h3 id="collaborators">Collaborators</h3>
+<p>The number of collaborators indicates how many participants are in one session interacting live together. In an experiment where
+pairs of people should work together, there would be 2 collaborators (see schema above).</p>
+<h3 id="generations">Generations</h3>
+<p>The number of generations indicates how many iterations the experiment should have. For example in an iterated narration
+experiment (think Game of telephone) there would be one generation for each step in the retelling of the story (possibly with multiple collaborators each).</p>
+<h3 id="chains">Chains</h3>
+<p>A chain contains a line of generations. For example in an iterated narration experiment, every chain would develop their story independently.</p>
+<h3 id="variants">Variants</h3>
+<p>A variant contains multiple chains and defines the independent variables for those chains. In an iterated narration experiment
+variants would be different initial stories, for example.</p>
+<h2 id="the-experiment-tuple">The experiment tuple</h2>
+<p>These characteristics indicate the total number of required participants, obtained by multiplying them. Each participant
+can thus also be assigned a unique tri-tuple, indicating their collaborator number, generation number and chain number and variant number.</p>
+<h2 id="building-interactive-experiments">Building interactive experiments</h2>
+<p>Before participants can interact with other participants in their chain, the browser needs to connect to the magpie server
+and wait for other participants.</p>
+<p>This routine is conveniently encapsulated in the <a href="https://reference.magpie-experiments.org/#connectinteractivescreen">ConnectInteractiveScreen</a>
+component, which by default displays the following text:</p>
+<blockquote>
+<p>This screen sets up the socket connection for the interactive experiment and waits for other
+participants to join so that the number of required participants to start an interactive experiment is met. </p>
+</blockquote>
+<p>You can however replace it by entering your own text inside the component:</p>
+<pre><code class="language-html">&lt;ConnectInteractiveScreen&gt;
+    Please wait for other participants...
+&lt;/ConnectInteractiveScreen&gt;
+</code></pre>
+<p>This screen will jump to the next screen in your experiment once a sufficient number of participants have joined the current chain.</p>
+<h2 id="interactivity">Interactivity</h2>
+<p>Interactivity is enabled by a socket connection from each participant to the server.</p>
+<h3 id="chat">Chat</h3>
+<p>To allow participants to communicate, you can add the <a href="https://reference.magpie-experiments.org/#chat">Chat</a> component
+to your screens, which uses this socket under the hood:</p>
+<pre><code class="language-html">&lt;Experiment&gt;
+    &lt;ConnectInteractiveScreen /&gt;
+
+    &lt;Screen&gt;
+        &lt;p&gt;Please discuss the text you have just read.&lt;/p&gt;
+        &lt;Chat :data.sync=&quot;$magpie.measurements.chat&quot; /&gt;
+    &lt;/Screen&gt;
+
+&lt;/Experiment&gt;
+</code></pre>
+<h2 id="socket">Socket</h2>
+<p>In order to build more complex interactions, you can use <a href="https://reference.magpie-experiments.org/#Socket">magpie's socket</a>
+directly.</p>
+<p>This is a simplified Chat component that showcases how magpie's socket works:</p>
+<pre><code class="language-html">&lt;template&gt;
+  &lt;div class=&quot;chat&quot;&gt;
+    &lt;div ref=&quot;box&quot; class=&quot;chat-box&quot;&gt;
+      &lt;!-- Show all messages sent so far --&gt;
+      &lt;p
+        v-for=&quot;(message, i) in messages&quot;
+        :key=&quot;i&quot;
+      &gt;{{ message.message }}&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;!-- Allow sending messages via Send button or via enter--&gt;
+    &lt;div class=&quot;chat-input&quot;&gt;
+      &lt;textarea
+        ref=&quot;text&quot;
+        cols=&quot;50&quot;
+        placeholder=&quot;Type your message to the other participant here.&quot;
+        @keydown.enter.prevent=&quot;send&quot;
+      &gt;&lt;/textarea&gt;
+      &lt;button @click.stop=&quot;send()&quot;&gt;Send&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  name: 'Chat',
+  data() {
+    return {
+      messages: [],
+    };
+  },
+  socket: {
+    // for each chat_message socket event (including our own) we get a callback
+    // and add the message to our stack of messages
+    chat_message(payload) {
+      this.messages.push(payload);
+    }
+  },
+  methods: {
+    // Get message text and send a chat_message event down the socket
+    send() {
+      const message = this.$refs.text.value;
+      this.$magpie.socket.broadcast('chat_message', {
+        message,
+        participantId: this.$magpie.socket.participantId,
+        time: Date.now()
+      });
+    },
+  }
+};
+&lt;/script&gt;
+</code></pre>
+<p>Here, we define an array of messages in our component data. Whenever a socket event with the name <code>chat_message</code> arrives, we add
+it to the array of messages, as defined by the <code>chat_message</code> function in the <code>socket</code> option of our component.</p>
+<p>To send our own messages, we have a <code>send</code> method, which takes the value of the input field and broadcasts a <code>chat_message</code> event
+to all other participants in our chain using <a href="https://reference.magpie-experiments.org/#Socket+broadcast">$magpie.socket.broadcast</a>.</p>
+<p>The template then renders all chat messages and displays the input field for entering messages.</p>
+<h3 id="active-participants">Active participants</h3>
+<p>If you would like to know how many participants are currently active in the current screen, you can watch
+<a href="https://reference.magpie-experiments.org/#Socket+active">$magpie.socket.active</a>, which is an array with the IDs of all participants currently
+active in the current screen.</p>
+<h2 id="iterated-experiments">Iterated experiments</h2>
+<p>Interactive experiments do not have to be synchronous.
+Imagine for example an iterated narration experiment, where participants have to read and relay a story to each other
+successively, similar to the game of Telephone.</p>
+<h3 id="waiting-for-the-previous-iteration">Waiting for the previous iteration</h3>
+<p>Similar to how we need for all participants to arrive in an interactive experiment, in an iterated experiment, we need to
+wait for the results of previous iteration. This routine is encapsulated in <a href="https://reference.magpie-experiments.org/#awaitIteratedresultscreen">AwaitIteratedResultScreen</a>.</p>
+<pre><code class="language-html">&lt;AwaitIteratedResultScreen&gt;
+    Please wait for other participants...
+&lt;/AwaitIteratedResultScreen&gt;
+</code></pre>
+<p>This screen will jump to the next screen in your experiment once the results of the previous iteration become available.</p>
+<h3 id="accessing-previous-results">Accessing previous results</h3>
+<p>Once the AwaitIteratedResultScreen has yielded to the next screen, the results from the previous iteration are available
+in <a href="https://reference.magpie-experiments.org/#Socket+lastIterationResults">$magpie.socket.lastIterationResults</a>.</p>
+<p>The iteration number is available in <a href="https://reference.magpie-experiments.org/#Socket+generation">$magpie.socket.generation</a>.</p>
+<h2 id="balancing-randomization">Balancing randomization</h2>
+<p>Magpie's complex experiments can also be utilized to implement balanced randomization.</p>
+<p>In this case, we use the <em>variant</em> to let the magpie backend sort participants into groups. <em>chains</em> should then be the
+number of participants per variant, and <em>generations</em> can be <code>1</code> for this experiment (unless you want to create an iterated experiment).
+After <a href="https://reference.magpie-experiments.org/#connectinteractivescreen">ConnectInteractiveScreen</a> has
+yielded to the next screen, we can access the assigned variant in <code>$magpie.socket</code>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../02_independent_variables/" class="btn btn-neutral float-left" title="Independent variables"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../04_progress_bar/" class="btn btn-neutral float-right" title="Progress bar">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>MIT license</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../02_independent_variables/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../04_progress_bar/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/prism.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/plugins/autoloader/prism-autoloader.min.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

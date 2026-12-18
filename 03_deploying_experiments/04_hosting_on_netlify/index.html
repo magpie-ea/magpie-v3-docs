@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Michael Franke" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Hosting on Netlify - Magpie manual</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="https://cdn.jsdelivr.net/npm/prismjs@v1.x/themes/prism.css" rel="stylesheet" />
+        <link href="/assets/style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Hosting on Netlify";
+        var mkdocs_page_input_path = "03_deploying_experiments/04_hosting_on_netlify.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Magpie manual
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://reference.magpie-experiments.org/">Reference ➡</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/02_basics/">Basics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/03_vue_js/">Vue.js</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/04_implementation_basics/">Implementation basics</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Designing Experiments</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/00_built-in_screens/">Built-in screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/01_custom_screens/">Custom screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/02_independent_variables/">Independent variables</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/03_interactive_and%20iterated_experiments/">Interactive experiments</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/04_progress_bar/">Progress bar</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/05_mouse_and_eye_tracking/">Mouse and eye tracking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/06_canvas/">Canvas</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/07_synth/">Synthesizer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/10_examples/">Examples</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Server app</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../02_using_the_server_app/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../02_using_the_server_app/02_use/">Use</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Deploying experiments</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../01_configuration/">Deploy configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_recruitment_Prolific/">Recruitment via Prolific</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_hosting_on_github/">Hosting on GitHub</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Hosting on Netlify</a>
+    <ul class="current">
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Misc</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../04_development/">Development</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../05_about/">About</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Magpie manual</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Deploying experiments</li>
+      <li class="breadcrumb-item active">Hosting on Netlify</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/edit/master/docs/03_deploying_experiments/04_hosting_on_netlify.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="hosting-on-netlify">Hosting on Netlify</h1>
+<ol>
+<li>Registration<ul>
+<li>Go to <a href="https://www.netlify.com/">https://www.netlify.com/</a> and sign up using GitHub</li>
+</ul>
+</li>
+<li>Deployment<ul>
+<li>Using git:</li>
+<li>Click on the <code>New site from Git</code>-Button</li>
+<li>choose GitHub and authorize the netlify-app on GitHub</li>
+<li>configure which repositories to give access to</li>
+<li>(back on netlify) select the repository to deploy</li>
+<li>enter the build command <code>npm run build</code> and the publishing directory <code>dist</code></li>
+<li>click on <code>Deploy site</code> </li>
+<li>Manual: Go to <a href="https://app.netlify.com/">https://app.netlify.com/</a> and drag and drop your finished experiment folder (including node_modules) to the drag&amp;drop area</li>
+</ul>
+</li>
+<li>Configuration<ul>
+<li>Change the domain name:<ul>
+<li>Click on the deployed site you want to configure, click on <code>Domain setting</code>, click on <code>Edit site name</code> and change to the name of choice.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../05_hosting_on_github/" class="btn btn-neutral float-left" title="Hosting on GitHub"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../04_development/" class="btn btn-neutral float-right" title="Development">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>MIT license</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../05_hosting_on_github/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../04_development/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/prism.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/plugins/autoloader/prism-autoloader.min.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

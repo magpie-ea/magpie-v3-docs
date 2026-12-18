@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Michael Franke" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Built-in screens - Magpie manual</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="https://cdn.jsdelivr.net/npm/prismjs@v1.x/themes/prism.css" rel="stylesheet" />
+        <link href="/assets/style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Built-in screens";
+        var mkdocs_page_input_path = "01_designing_experiments/00_built-in_screens.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Magpie manual
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://reference.magpie-experiments.org/">Reference ➡</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/02_basics/">Basics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/03_vue_js/">Vue.js</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/04_implementation_basics/">Implementation basics</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Designing Experiments</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Built-in screens</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#wrapper-screens">Wrapper screens</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#instruction-screen">Instruction screen</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#trial-screens">Trial screens</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#forced-choice">Forced choice</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#image-selection">Image selection</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#text-box-input">Text box input</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#life-cycle-phases">Life cycle phases</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#only-response-phase">Only response phase</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#stimulus-and-response-phase-together">Stimulus and response phase together</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#separate-stimulus-and-response-phase">Separate stimulus and response phase</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#separate-stimulus-and-response-phase-manual-transition">Separate stimulus and response phase (manual transition)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#pause-and-stimulus">Pause and stimulus</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#pause-fixation-and-stimulus-phase">Pause, Fixation and stimulus phase</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#custom-fixation-phase">Custom fixation phase</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#feedback-phase">Feedback phase</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#feedback-phase-manual-transition">Feedback phase (manual transition)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#special-screens">Special screens</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#post-test-screen">Post Test Screen</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#submitresultsscreen">SubmitResultsScreen</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#debugresultsscreen">DebugResultsScreen</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_custom_screens/">Custom screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_independent_variables/">Independent variables</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_interactive_and%20iterated_experiments/">Interactive experiments</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_progress_bar/">Progress bar</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_mouse_and_eye_tracking/">Mouse and eye tracking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_canvas/">Canvas</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_synth/">Synthesizer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_examples/">Examples</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Server app</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../02_using_the_server_app/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../02_using_the_server_app/02_use/">Use</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Deploying experiments</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/01_configuration/">Deploy configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/03_recruitment_Prolific/">Recruitment via Prolific</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/05_hosting_on_github/">Hosting on GitHub</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/04_hosting_on_netlify/">Hosting on Netlify</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Misc</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../04_development/">Development</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../05_about/">About</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Magpie manual</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Designing Experiments</li>
+      <li class="breadcrumb-item active">Built-in screens</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/edit/master/docs/01_designing_experiments/00_built-in_screens.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="built-in-screens">Built-in screens</h1>
+<p>There are two basic categories of screens: Trial screens display the actual trial tasks, while wrapper screens wrap your trial block
+with useful information like instructions or ask for demographic information about participants.</p>
+<h2 id="wrapper-screens">Wrapper screens</h2>
+<p>Wrapper screens allow you to display information about the experiment or ask for additional information
+about the participants.</p>
+<h3 id="instruction-screen">Instruction screen</h3>
+<p>The <a href="https://reference.magpie-experiments.org/#instructionscreen">InstructionScreen</a> component displays informational
+text or HTML along with a simple "Next" button below it.</p>
+<pre><code class="language-html">&lt;InstructionScreen&gt;
+    &lt;p&gt;Thank you for participating in this experiment.&lt;/p&gt;
+    &lt;p&gt;On the next screen you will find more information about how your data will be used.&lt;/p&gt;
+&lt;/InstructionScreen&gt;
+</code></pre>
+<h2 id="trial-screens">Trial screens</h2>
+<p>Trial screens are the parts of your experiment which are (usually) instantiated several times (realizing different
+trials of your main experimental task, for example). They usually collect the data and often rely on
+additional information (e.g. pictures to be displayed, or questions and answer options).</p>
+<p>Magpie has some ready-made trial screens built-in for simple experimental trials, all <a href="https://reference.magpie-experiments.org/#trial-screens">listed in the reference</a>.</p>
+<h3 id="forced-choice">Forced choice</h3>
+<p>The <a href="https://reference.magpie-experiments.org/#forcedchoicescreen">ForcedChoiceScreen</a> component displays a context,
+and a question to be answered in a forced choice task, with a variable number of options.
+Choices are made by clicking on one of the buttons.</p>
+<pre><code class="language-html">&lt;ForcedChoiceScreen
+    :options=&quot;['Yes', 'No', 'Maybe']&quot;
+    question=&quot;Do you understand this question?&quot;
+    qud=&quot;Always do the opposite of what you are asked.&quot;
+/&gt;
+</code></pre>
+<h3 id="image-selection">Image selection</h3>
+<p>The <a href="https://reference.magpie-experiments.org/#imageselectionscreen">ImageSelectionScreen</a> realizes another forced choice task, by presenting multiple pictures (arranged horizontally) and
+requiring a click on one of the pictures.</p>
+<pre><code class="language-html">&lt;ImageSelectionScreen
+    :options=&quot;[
+            {src: 'img/fries.jpg', label: 'fries'},
+            {src: 'img/soup.jpg', label: 'soup' }
+            ]&quot;
+    question=&quot;What do you eat?&quot;
+    qud=&quot;Eating healthy is good for you.&quot;
+/&gt;
+</code></pre>
+<h3 id="text-box-input">Text box input</h3>
+<p>The <a href="https://reference.magpie-experiments.org/#textareascreen">TextareaScreen</a> requires users to type in text freely in a text box.</p>
+<pre><code class="language-html">&lt;TextareaScreen
+    question=&quot;What do you usually eat?&quot;
+    qud=&quot;Eating healthy is good for you.&quot;
+/&gt;
+</code></pre>
+<h2 id="life-cycle-phases">Life cycle phases</h2>
+<p>Built-in trial screens usually have 5 phases in the following order:</p>
+<ol>
+<li>A pause phase of variable duration, displaying nothing (optional)</li>
+<li>A fixation phase of variable duration, displaying a fixation cross or similar (optional)</li>
+<li>A stimulus phase of variable duration, presenting the stimulus (optional)</li>
+<li>A response phase with an optional timeout, allowing the participant to respond</li>
+<li>A feedback phase where you can give feedback to the participant (optional)</li>
+</ol>
+<p>(If you'd like to implement a custom view with these phases, you can use <a href="https://reference.magpie-experiments.org/#lifecyclescreen">LifecycleScreen</a>.)</p>
+<p>Let's have a look at this using the ForcedChoiceScreen as an example.</p>
+<h3 id="only-response-phase">Only response phase</h3>
+<pre><code class="language-html">&lt;ForcedChoiceScreen
+    :options=&quot;['Yes', 'No']&quot;
+    question=&quot;Do you understand this question?&quot;
+    qud=&quot;Always do the opposite of what you are asked.&quot;
+/&gt;
+</code></pre>
+<p>Here we only have a response phase, presenting a question as well as the response choices "Yes" and "No".</p>
+<h3 id="stimulus-and-response-phase-together">Stimulus and response phase together</h3>
+<p>You can provide a stimulus by overriding the <code>stimulus</code> slot of the relevant screen as follows:</p>
+<pre><code class="language-html">&lt;ForcedChoiceScreen
+    :options=&quot;['Yes', 'No']&quot;
+    question=&quot;Do you understand this question?&quot;
+    qud=&quot;Always do the opposite of what you are asked.&quot;&gt;
+    &lt;template #stimulus&gt;
+        &lt;img src=&quot;img/confusion.jpg&quot; /&gt;
+    &lt;/template&gt;
+&lt;/ForcedChoiceScreen&gt;
+</code></pre>
+<p>Here we pass an image to the stimulus slot. This will display the stimulus on the same slide as the response inputs.</p>
+<h3 id="separate-stimulus-and-response-phase">Separate stimulus and response phase</h3>
+<p>If you want to present the stimulus separately from the response phase, you need to define a stimulus time.</p>
+<pre><code class="language-html">&lt;ForcedChoiceScreen
+    :options=&quot;['Yes', 'No']&quot;
+    question=&quot;Do you understand this question?&quot;
+    qud=&quot;Always do the opposite of what you are asked.&quot;
+    :stimulusTime=&quot;1500&quot;&gt;
+    &lt;template #stimulus&gt;
+        &lt;img src=&quot;img/confusion.jpg&quot; /&gt;
+    &lt;/template&gt;
+&lt;/ForcedChoiceScreen&gt;
+</code></pre>
+<p>This will present the stimulus for 1.5 seconds and then present the response slide instead.</p>
+<h3 id="separate-stimulus-and-response-phase-manual-transition">Separate stimulus and response phase (manual transition)</h3>
+<p>For things like audio or video stimuli, it can also be useful to go to the next slide manually:</p>
+<pre><code class="language-html">&lt;ForcedChoiceScreen
+    :options=&quot;['Yes', 'No']&quot;
+    question=&quot;Do you understand this question?&quot;
+    qud=&quot;Always do the opposite of what you are asked.&quot;
+    :stimulusTime=&quot;-1&quot;&gt;
+    &lt;template #stimulus&gt;
+        &lt;audio src=&quot;audio/sealion.ogg&quot; autoplay @ended=&quot;$magpie.nextSlide()&quot; /&gt; 
+    &lt;/template&gt;
+&lt;/ForcedChoiceScreen&gt;
+</code></pre>
+<p>Here we set <code>stimulusTime</code> to <code>-1</code> to indicate that we want to control stimulus presentation ourselves and use
+<code>$magpie.nextSlide()</code> to go to the next slide once the audio playback has ended.</p>
+<h3 id="pause-and-stimulus">Pause and stimulus</h3>
+<p>To add a pause phase, simply add a <code>pauseTime</code> prop, defining the pause duration.</p>
+<pre><code class="language-html">&lt;ForcedChoiceScreen
+    :options=&quot;['Yes', 'No']&quot;
+    question=&quot;Do you understand this question?&quot;
+    qud=&quot;Always do the opposite of what you are asked.&quot;
+    :pauseTime=&quot;500&quot;&gt;
+    &lt;template #stimulus&gt;
+        &lt;img src=&quot;img/confusion.jpg&quot; /&gt;
+    &lt;/template&gt;
+&lt;/ForcedChoiceScreen&gt;
+</code></pre>
+<p>In this example we pause for 0.5s before presenting the stimulus and the response interface.</p>
+<h3 id="pause-fixation-and-stimulus-phase">Pause, Fixation and stimulus phase</h3>
+<pre><code class="language-html">&lt;ForcedChoiceScreen
+    :options=&quot;['Yes', 'No']&quot;
+    question=&quot;Do you understand this question?&quot;
+    qud=&quot;Always do the opposite of what you are asked.&quot;
+    :pauseTime=&quot;500&quot;
+    :fixationTime=&quot;1000&quot;&gt;
+    &lt;template #stimulus&gt;
+        &lt;img src=&quot;img/confusion.jpg&quot; /&gt;
+    &lt;/template&gt;
+&lt;/ForcedChoiceScreen&gt;
+</code></pre>
+<p>Here, we display a fixation cross for 1s after a 0.5s pause. Finally, we display the stimulus together with the response interface.</p>
+<h3 id="custom-fixation-phase">Custom fixation phase</h3>
+<p>If you would like to use your own fixation material, you can use the <code>fixation</code> slot.</p>
+<pre><code class="language-html">&lt;ForcedChoiceScreen
+    :options=&quot;['Yes', 'No']&quot;
+    question=&quot;Do you understand this question?&quot;
+    qud=&quot;Always do the opposite of what you are asked.&quot;
+    :fixationTime=&quot;1000&quot;&gt;
+    &lt;template #fixation&gt;
+        &lt;img src=&quot;img/fixation.jpg&quot; /&gt;
+    &lt;/template&gt;
+    &lt;template #stimulus&gt;
+        &lt;img src=&quot;img/confusion.jpg&quot; /&gt;
+    &lt;/template&gt;
+&lt;/ForcedChoiceScreen&gt;
+</code></pre>
+<p>Here, we present a custom image for 1s in the fixation phase. Afterwards we present the stimulus and the response interface together in the same phase.</p>
+<h3 id="feedback-phase">Feedback phase</h3>
+<p>If you would like to provide feedback, after the participant has responded, you can use the <code>feedback</code> slot.</p>
+<pre><code class="language-html">&lt;ForcedChoiceScreen
+    :options=&quot;['Yes', 'No']&quot;
+    question=&quot;Do you understand this question?&quot;
+    qud=&quot;Always do the opposite of what you are asked.&quot;
+    :feedbackTime=&quot;1500&quot;&gt;
+    &lt;template #stimulus&gt;
+        &lt;img src=&quot;img/confusion.jpg&quot; /&gt;
+    &lt;/template&gt;
+    &lt;template #feedback&gt;
+        &lt;p v-if=&quot;$magpie.measurements.response === 'No'&quot;&gt;Correct&lt;/p&gt;
+        &lt;p v-else&gt;Incorrect&lt;/p&gt;
+    &lt;/template&gt;
+&lt;/ForcedChoiceScreen&gt;
+</code></pre>
+<p>Here, we check the response the participant gave and display an indicator of whether it is right or wrong for 1.5s.</p>
+<h3 id="feedback-phase-manual-transition">Feedback phase (manual transition)</h3>
+<p>If you would like to provide feedback, after the participant has responded, you can use the <code>feedback</code> slot.</p>
+<pre><code class="language-html">&lt;ForcedChoiceScreen
+    :options=&quot;['Yes', 'No']&quot;
+    question=&quot;Do you understand this question?&quot;
+    qud=&quot;Always do the opposite of what you are asked.&quot;
+    :feedbackTime=&quot;-1&quot;&gt;
+    &lt;template #stimulus&gt;
+        &lt;img src=&quot;img/confusion.jpg&quot; /&gt;
+    &lt;/template&gt;
+    &lt;template #feedback&gt;
+        &lt;p v-if=&quot;$magpie.measurements.response === 'No'&quot;&gt;Correct&lt;/p&gt;
+        &lt;p v-else&gt;Incorrect&lt;/p&gt;
+        &lt;button @click=&quot;$magpie.nextScreen()&quot;&gt;Ok&lt;/button&gt;
+    &lt;/template&gt;
+&lt;/ForcedChoiceScreen&gt;
+</code></pre>
+<p>Here, we check the response the participant gave and display an indicator of whether it is right or wrong.
+The user then has the possibility to go to the next screen with the click of a button.</p>
+<p>For more details on the available parameters, <a href="https://reference.magpie-experiments.org/#lifecyclescreen">refer to the reference on the LifecycleScreen</a>.</p>
+<h2 id="special-screens">Special screens</h2>
+<p>All special screens are <a href="https://reference.magpie-experiments.org/#screens">listed in the reference</a>.</p>
+<h3 id="post-test-screen">Post Test Screen</h3>
+<p>The <a href="https://reference.magpie-experiments.org/#posttestscreen">PostTestScreen</a> component asks for additional information
+about the participant. By default, it will ask for age, gender, level of education, native languages and further comments.</p>
+<pre><code class="language-html">&lt;PostTestScreen /&gt;
+</code></pre>
+<p>You can disable any of the questions using the associated prop:</p>
+<pre><code class="language-html">&lt;PostTestScreen :age=&quot;false&quot; /&gt;
+</code></pre>
+<p>If you would like to ask for additional information, you can use the component's default slot as follows:</p>
+<pre><code class="language-html">&lt;PostTestScreen&gt;
+    &lt;label&gt;Name&lt;input type=&quot;text&quot; v-model=&quot;$magpie.measurements.name&quot;&gt;&lt;/label&gt;
+&lt;/PostTestScreen&gt;
+</code></pre>
+<h3 id="submitresultsscreen">SubmitResultsScreen</h3>
+<p>The <a href="https://reference.magpie-experiments.org/#submitresultsscreen">SubmitResultsScreen</a> is usually placed at the end
+of an experiment to bundle up the recorded data and send it to the server. Once that is done, it will thank the participant for you.
+If you put your experiment into debug mode in the magpie configuration, this screen will behave like
+<a href="https://reference.magpie-experiments.org/#debugresultsscreen">DebugResultsScreen</a> and will not submit any data.</p>
+<pre><code class="language-html">&lt;SubmitResultsScreen /&gt;
+</code></pre>
+<h3 id="debugresultsscreen">DebugResultsScreen</h3>
+<p>The <a href="https://reference.magpie-experiments.org/#debugresultsscreen">DebugResultsScreen</a> can be placed at the end of an
+experiment instead of the SubmitResultsScreen. Instead of submitting the recorded data to the server, it will display the data
+and offer a button for download.</p>
+<pre><code class="language-html">&lt;DebugResultsScreen /&gt;
+</code></pre>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../00_getting_started/04_implementation_basics/" class="btn btn-neutral float-left" title="Implementation basics"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../01_custom_screens/" class="btn btn-neutral float-right" title="Custom screens">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>MIT license</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../../00_getting_started/04_implementation_basics/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../01_custom_screens/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/prism.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/plugins/autoloader/prism-autoloader.min.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

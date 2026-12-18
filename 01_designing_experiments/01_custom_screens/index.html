@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Michael Franke" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Custom screens - Magpie manual</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="https://cdn.jsdelivr.net/npm/prismjs@v1.x/themes/prism.css" rel="stylesheet" />
+        <link href="/assets/style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Custom screens";
+        var mkdocs_page_input_path = "01_designing_experiments/01_custom_screens.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Magpie manual
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://reference.magpie-experiments.org/">Reference ➡</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/02_basics/">Basics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/03_vue_js/">Vue.js</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/04_implementation_basics/">Implementation basics</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Designing Experiments</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../00_built-in_screens/">Built-in screens</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Custom screens</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#slides">Slides</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#switching-slides">Switching slides</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#switching-screens">Switching screens</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#collecting-data">Collecting data</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#validating-measurements">Validating measurements</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#separating-custom-screens-into-files">Separating custom screens into files</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#creating-result-rows-manually">Creating result rows manually</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#passing-variables-directly-to-the-results">Passing variables directly to the results</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#adding-global-data">Adding global data</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#using-record-in-built-in-screens">Using Record in built-in screens</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_independent_variables/">Independent variables</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_interactive_and%20iterated_experiments/">Interactive experiments</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_progress_bar/">Progress bar</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_mouse_and_eye_tracking/">Mouse and eye tracking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_canvas/">Canvas</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_synth/">Synthesizer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_examples/">Examples</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Server app</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../02_using_the_server_app/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../02_using_the_server_app/02_use/">Use</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Deploying experiments</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/01_configuration/">Deploy configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/03_recruitment_Prolific/">Recruitment via Prolific</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/05_hosting_on_github/">Hosting on GitHub</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/04_hosting_on_netlify/">Hosting on Netlify</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Misc</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../04_development/">Development</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../05_about/">About</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Magpie manual</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Designing Experiments</li>
+      <li class="breadcrumb-item active">Custom screens</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/edit/master/docs/01_designing_experiments/01_custom_screens.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="custom-screens">Custom screens</h1>
+<p>When the built-in screens are not enough for your purposes, you can define your own custom screens.</p>
+<p>For this purpose there is an abstract <a href="https://reference.magpie-experiments.org/#screen">Screen</a> component available with magpie, along with a catalog of <a href="https://reference.magpie-experiments.org/#inputs">input</a> and <a href="https://reference.magpie-experiments.org/#stimuli">stimulus</a> components.
+Magpie's <code>$magpie</code> API offers additional helpers for managing screens and slides.</p>
+<h2 id="slides">Slides</h2>
+<p>As mentioned in the "Basics" section,
+a screen consists of one or more slides, which are displayed one after the other. The code for a basic screen would then
+look like this:</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+    Hello World
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>This screen has exactly one slide, which displays "Hello world".
+If you would like to have another slide, you can simply add another <code>&lt;Slide&gt;</code> component next to the first. They are displayed
+in the order they appear in the file.</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        Hello World
+    &lt;/Slide&gt;
+
+    &lt;Slide&gt;
+        Anybody here?
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>The problem now is that there is no indication when to switch to the second slide. So, we will stay on the first slide forever.</p>
+<h2 id="switching-slides">Switching slides</h2>
+<p>However, magpie lends us a hand here, and provides a function to go to the next slide:</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        Hello World
+        &lt;button @click=&quot;$magpie.nextSlide()&quot;&gt;Next slide&lt;/button&gt;
+    &lt;/Slide&gt;
+
+    &lt;Slide&gt;
+        Anybody here?
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>Here, we call <code>$magpie.nextSlide()</code> in an event handler for the click event of our button.</p>
+<p>Now our participants can click on the button to go to the next slide. We can also use a helper component to trigger
+this automatically after some time:</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        Hello World
+        &lt;Wait :time=&quot;1000&quot; @done=&quot;$magpie.nextSlide()&quot; /&gt;
+    &lt;/Slide&gt;
+
+    &lt;Slide&gt;
+        Anybody here?
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>This invisible component will wait one second and then call <code>$magpie.nextSlide()</code> for us, so effectively the first slide is only shown for one second.</p>
+<p>Now, we're stuck on the second slide, however. How do we jump to the next screen?</p>
+<h2 id="switching-screens">Switching screens</h2>
+<p>It turns out, there is a function for this as well:</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        Hello World
+        &lt;Wait :time=&quot;1000&quot; @done=&quot;$magpie.nextSlide()&quot; /&gt;
+    &lt;/Slide&gt;
+
+    &lt;Slide&gt;
+        Anybody here?
+        &lt;button @click=&quot;$magpie.nextScreen()&quot;&gt;Yes&lt;/button&gt;
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>After 1 second of displaying "Hello world", we display "Anybody here?" and when the participant clicks the "Yes" button,
+we go to the next screen.</p>
+<h2 id="collecting-data">Collecting data</h2>
+<p>Of course, Experiments are about collecting data, so we need some inputs to collect responses from our participants.</p>
+<p>Magpie has some built-in input components ready for you. For example, you could use the RatingInput component to realize
+a rating task:</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        &lt;RatingInput
+            :right=&quot;very cute&quot;
+            :left=&quot;very appalling&quot;/&gt;
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>This will display a 7-step rating going from "very appalling" to "very cute". To store the response somewhere, we can
+use the <code>$magpie.measurements</code> object, which holds custom variables:</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        &lt;RatingInput
+            :right=&quot;very cute&quot;
+            :left=&quot;very appalling&quot;
+            :response.sync=&quot;$magpie.measurements.rating&quot; /&gt;
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>We can assign a custom property of the measurements object to the <code>response</code> prop of the RatingInput. The magic here
+is in the <code>.sync</code> suffix. This will make sure, that the assignment is two-way: If the participant changes their response,
+<code>$magpie.measurements.rating</code> will be changed automatically to always reflect the latest value.</p>
+<p>To save all our measurements made in the current screen, we then use <code>$magpie.saveMeasurements</code>:</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        &lt;RatingInput
+            :right=&quot;very cute&quot;
+            :left=&quot;very appalling&quot;
+            :response.sync=&quot;$magpie.measurements.rating&quot; /&gt;
+        &lt;button @click=&quot;$magpie.saveMeasurements(); $magpie.nextScreen()&quot;&gt;Submit&lt;/button&gt;
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>However, as writing both functions all the time is cumbersome, there's a combined version of the two:</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        &lt;RatingInput
+            :right=&quot;very cute&quot;
+            :left=&quot;very appalling&quot;
+            :response.sync=&quot;$magpie.measurements.rating&quot; /&gt;
+        &lt;button @click=&quot;$magpie.saveAndNextScreen()&quot;&gt;Submit&lt;/button&gt;
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>Once, the participant clicks "Submit", their rating will be stored in the data set for the current screen.</p>
+<p>This architecture makes it possible to collect multiple responses per screen and even per slide:</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        &lt;RatingInput
+            :right=&quot;very cute&quot;
+            :left=&quot;very appalling&quot;
+            :response.sync=&quot;$magpie.measurements.cuteness&quot; /&gt;
+        &lt;RatingInput
+            :right=&quot;very large&quot;
+            :left=&quot;very small&quot;
+            :response.sync=&quot;$magpie.measurements.size&quot; /&gt;
+        &lt;RatingInput
+            :right=&quot;very interesting&quot;
+            :left=&quot;very boring&quot;
+            :response.sync=&quot;$magpie.measurements.interest&quot; /&gt;
+
+        &lt;button @click=&quot;$magpie.saveAndNextScreen()&quot;&gt;Submit&lt;/button&gt;
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<h2 id="validating-measurements">Validating measurements</h2>
+<p>Imagine we want to record a participant-entered text in a screen. For this we can use the textarea input.</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        &lt;TextareaInput :response.sync=&quot;$magpie.measurements.text&quot; /&gt;
+
+        &lt;button @click=&quot;$magpie.saveAndNextScreen()&quot;&gt;Submit&lt;/button&gt;
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>However, we often have some specifications about how such input should look like. This is where validations come in.
+We can specify validations for measurements via the <code>validations</code> prop of the <code>Screen</code> component:</p>
+<pre><code class="language-html">&lt;Screen :validations=&quot;{
+      text: {
+        minLength: $magpie.v.minLength(4),
+        alpha: $magpie.v.alpha
+      }
+    }&quot;&gt;
+    &lt;Slide&gt;
+        &lt;TextareaInput :response.sync=&quot;$magpie.measurements.text&quot; /&gt;
+
+        &lt;button v-if=&quot;!$magpie.validateMeasurements.text.$invalid&quot; @click=&quot;$magpie.saveAndNextScreen()&quot;&gt;Submit&lt;/button&gt;
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>Here, we specify two validations for our <code>text</code> measurement: The text must be at least 4 characters long and may
+only contain alphabetical characters.</p>
+<p>Below, on the submit button, we added an if-statement that makes sure, we only show the button, if there are no problems
+with the measurement.</p>
+<p>You may have noticed, we use <a href="https://reference.magpie-experiments.org/#Magpie+validators">$magpie.v</a> to access the validators we needed this time. <code>$magpie.v</code> provides
+a selection of generally useful validators which you can find all listed in the reference. If you ever need a validator that is not in there, you can simply write a
+function that returns true if the validation passed and false if it didn't.</p>
+<pre><code class="language-html">&lt;Screen :validations=&quot;{
+      text: {
+        lengthRequirements: (text) =&gt; text.length &gt;= 4 &amp;&amp; text.length &lt; 50
+      }
+    }&quot;&gt;
+    &lt;Slide&gt;
+        &lt;TextareaInput :response.sync=&quot;$magpie.measurements.text&quot; /&gt;
+
+        &lt;button v-if=&quot;!$magpie.validateMeasurements.text.$invalid&quot; @click=&quot;$magpie.saveAndNextScreen()&quot;&gt;Submit&lt;/button&gt;
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>Here, we've added a hand-built validator that check whether the text is between 4 and 50 characters long.</p>
+<p>Validations incidentally also work for built-in screens as they inherit from the abstract Screen component.
+The variable that holds the response in these cases is always called <code>response</code>.</p>
+<h2 id="separating-custom-screens-into-files">Separating custom screens into files</h2>
+<p>If we want to use a custom screen multiple times in our experiment, we can separate it out into a different <code>.vue</code> file.</p>
+<p>Suppose our experiment looks like this:</p>
+<pre><code class="language-html">&lt;template&gt;
+    &lt;Experiment&gt;
+        &lt;template v-for=&quot;(task, i) in tasks&quot;&gt;
+            &lt;Screen :key=&quot;i&quot;&gt;
+                &lt;p&gt;{{ task.question }}&lt;/p&gt;
+                &lt;TextareaInput :response.sync=&quot;$magpie.measurements.text&quot; /&gt;
+                &lt;button @click=&quot;$magpie.saveAndNextScreen()&quot;&gt;Next&lt;/button&gt;
+            &lt;/Screen&gt;
+        &lt;/template&gt;
+    &lt;/Experiment&gt;
+&lt;/template&gt;
+&lt;script&gt;
+    import tasks from './data/tasks.csv'
+    export default {
+        name: 'App',
+        data() {
+            return {
+                tasks,
+            }
+        }
+    }
+&lt;/script&gt;
+</code></pre>
+<p>Now, we're extracting the code for our screen into a new file <code>QuestionScreen.vue</code>.</p>
+<pre><code class="language-html">&lt;!-- QuestionScreen.vue --&gt;
+&lt;template&gt;
+    &lt;Screen&gt;
+        &lt;p&gt;{{ task.question }}&lt;/p&gt;
+        &lt;TextareaInput :response.sync=&quot;$magpie.measurements.text&quot; /&gt;
+        &lt;button @click=&quot;$magpie.saveAndNextScreen()&quot;&gt;Next&lt;/button&gt;
+    &lt;/Screen&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+    name: 'QuestionScreen',
+    props: {
+        task: {
+            type: Object,
+            required: true
+        }
+    }
+}    
+&lt;/script&gt;
+</code></pre>
+<p>Here, we define a new Vue component for the custom screen and introduce a prop called <code>task</code>. We need to pass the task
+object to our custom screen explicitly as a prop, because vue components do not have access to the variables of other components.
+So, much like you'd have to pass a local variable in your JavaScript to a different function as a parameter, if you want to use it
+in that function, we need to explicitly pass variables across component borders, if we want other components to be able to use them.</p>
+<p>To define a prop we always have to set two facts about it: What data type is it? (One of <code>Number</code>, <code>String</code>, <code>Array</code>, <code>Boolean</code>)
+Is it required? If not, we have to set a default value using the <code>default</code> field.</p>
+<p>Now, we can use this screen component in our main experiment file.</p>
+<pre><code class="language-html">&lt;!-- App.vue --&gt;
+&lt;template&gt;
+  &lt;Experiment&gt;
+      &lt;template v-for=&quot;(task, i) in tasks&quot;&gt;
+        &lt;QuestionScreen
+            :key=&quot;i&quot;
+            :task=&quot;task&quot; /&gt;
+      &lt;/template&gt;
+  &lt;/Experiment&gt;
+&lt;/template&gt;
+&lt;script&gt;
+    import tasks from './data/tasks.csv'
+    import QuestionScreen from './QuestionScreen'
+    export default {
+        name: 'App',
+        components: { QuestionScreen },
+        data() {
+            return {
+                tasks,
+            }
+        }
+    }
+&lt;/script&gt;
+</code></pre>
+<p>We import the new screen component into the current file using a normal import statement and afterwards register it as a
+subcomponent to be used as part of our main App component. Now, we can use it in the <code>&lt;template&gt;</code> part of the file.</p>
+<h2 id="creating-result-rows-manually">Creating result rows manually</h2>
+<p>Usually, you will use the <code>measurements</code> object to collect data and save it to the results as seen above:</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        &lt;RatingInput
+                right=&quot;very appealing&quot;
+                left=&quot;very unappealing&quot;
+                :response.sync=&quot;$magpie.measurements.appetite&quot; /&gt;
+        &lt;RatingInput
+                right=&quot;very large&quot;
+                left=&quot;very small&quot;
+                :response.sync=&quot;$magpie.measurements.portion&quot; /&gt;
+        &lt;RatingInput
+                right=&quot;very healthy&quot;
+                left=&quot;very unhealthy&quot;
+                :response.sync=&quot;$magpie.measurements.healthy&quot; /&gt;
+
+        &lt;button @click=&quot;$magpie.saveAndNextScreen()&quot;&gt;Submit&lt;/button&gt;
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>This might result in the following result data set:</p>
+<table>
+<thead>
+<tr>
+<th>appetite</th>
+<th>portion</th>
+<th>healthy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>35</td>
+<td>75</td>
+</tr>
+</tbody>
+</table>
+<p>However, sometimes you need to create multiple rows in the result data per screen.</p>
+<p>You can add new result rows from within a screen as well as from within a method using <a href="https://reference.magpie-experiments.org/#Magpie+addTrialData">$mapgie.addTrialData()</a></p>
+<p>For example, instead of using <code>Screen</code>'s <code>measurements</code> together with <code>saveAndNextScreen</code>, you can save the data manually
+as follows:</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        &lt;RatingInput
+                right=&quot;very appealing&quot;
+                left=&quot;very unappealing&quot;
+                :response.sync=&quot;$magpie.measurements.appetite&quot; /&gt;
+        &lt;RatingInput
+                right=&quot;very large&quot;
+                left=&quot;very small&quot;
+                :response.sync=&quot;$magpie.measurements.portion&quot; /&gt;
+        &lt;RatingInput
+                right=&quot;very healthy&quot;
+                left=&quot;very unhealthy&quot;
+                :response.sync=&quot;$magpie.measurements.healthy&quot; /&gt;
+
+        &lt;button @click=&quot;$magpie.addTrialData({
+          appetite: $magpie.measurements.appetite / 100,
+          portion: $magpie.measurements.portion / 100,
+          healthy: $magpie.measurements.healthy / 100
+        })&quot;&gt;Add row&lt;/button&gt;
+        &lt;button @click=&quot;$magpie.nextScreen()&quot;&gt;Next&lt;/button&gt;
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>Here we use a <a href="https://reference.magpie-experiments.org/#ratinginput">RatingInput</a> to collect three different variables.
+The participant can add new data multiple times using the "Add row" button's click handler, which
+calls <a href="https://reference.magpie-experiments.org/#Magpie+addTrialData">$mapgie.addTrialData()</a>. Since the data is already
+saved, we only need to call <code>nextScreen</code> instead of <code>saveAndNextScreen</code>.</p>
+<p>This might result in the following result data set:</p>
+<table>
+<thead>
+<tr>
+<th>appetite</th>
+<th>portion</th>
+<th>healthy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>35</td>
+<td>75</td>
+</tr>
+<tr>
+<td>84</td>
+<td>26</td>
+<td>75</td>
+</tr>
+<tr>
+<td>20</td>
+<td>35</td>
+<td>75</td>
+</tr>
+</tbody>
+</table>
+<h3 id="passing-variables-directly-to-the-results">Passing variables directly to the results</h3>
+<p>Often, you will have independent variables that you want to be present in the result rows as well.
+For this you can use the <a href="https://reference.magpie-experiments.org/#record">Record</a> component.</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        &lt;img :src=&quot;imgpath&quot; /&gt;
+
+        &lt;RatingInput
+                right=&quot;very appealing&quot;
+                left=&quot;very unappealing&quot;
+                :response.sync=&quot;$magpie.measurements.appetite&quot; /&gt;
+        &lt;RatingInput
+                right=&quot;very large&quot;
+                left=&quot;very small&quot;
+                :response.sync=&quot;$magpie.measurements.portion&quot; /&gt;
+        &lt;RatingInput
+                right=&quot;very healthy&quot;
+                left=&quot;very unhealthy&quot;
+                :response.sync=&quot;$magpie.measurements.healthy&quot; /&gt;
+
+        &lt;Record :data=&quot;{
+              image: imgpath,
+            }&quot; /&gt;
+
+        &lt;button @click=&quot;$magpie.saveAndNextScreen()&quot;&gt;Submit&lt;/button&gt;
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>Whatever object you pass to the Record component will be merged with your measurements the next time you save.</p>
+<h3 id="adding-global-data">Adding global data</h3>
+<p>We can also add data globally such that it will be present in all result rows using <a href="https://reference.magpie-experiments.org/#Magpie+addExpData">$mapgie.addExpData()</a>.</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        &lt;RatingInput
+                right=&quot;very appealing&quot;
+                left=&quot;very unappealing&quot;
+                :response.sync=&quot;$magpie.measurements.appetite&quot; /&gt;
+        &lt;RatingInput
+                right=&quot;very large&quot;
+                left=&quot;very small&quot;
+                :response.sync=&quot;$magpie.measurements.portion&quot; /&gt;
+        &lt;RatingInput
+                right=&quot;very healthy&quot;
+                left=&quot;very unhealthy&quot;
+                :response.sync=&quot;$magpie.measurements.healthy&quot; /&gt;
+
+        &lt;button @click=&quot;$magpie.addExpData({
+          appetite: $magpie.measurements.appetite / 100,
+          portion: $magpie.measurements.portion / 100,
+          healthy: $magpie.measurements.healthy / 100
+        }); $magpie.nextScreen()&quot;&gt;Submit&lt;/button&gt;
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<p>This time, we call <a href="https://reference.magpie-experiments.org/#Magpie+addExpData">$mapgie.addExpData()</a> on submit which adds the data globally, so that
+it is present in every result row of our hypothetical experiment:</p>
+<table>
+<thead>
+<tr>
+<th>response_time</th>
+<th>response</th>
+<th>appetite</th>
+<th>portion</th>
+<th>healthy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500</td>
+<td>Yes</td>
+<td>20</td>
+<td>35</td>
+<td>75</td>
+</tr>
+<tr>
+<td>736</td>
+<td>Yes</td>
+<td>20</td>
+<td>35</td>
+<td>75</td>
+</tr>
+<tr>
+<td>365</td>
+<td>No</td>
+<td>20</td>
+<td>35</td>
+<td>75</td>
+</tr>
+<tr>
+<td>615</td>
+<td>Yes</td>
+<td>20</td>
+<td>35</td>
+<td>75</td>
+</tr>
+</tbody>
+</table>
+<p>This is useful for demographic data like age or level of education.</p>
+<p>You can use the <a href="https://reference.magpie-experiments.org/#record">Record</a> component for this as well, by using the global
+property:</p>
+<pre><code class="language-html">&lt;Screen&gt;
+    &lt;Slide&gt;
+        &lt;RatingInput
+                right=&quot;very appealing&quot;
+                left=&quot;very unappealing&quot;
+                :response.sync=&quot;$magpie.measurements.appetite&quot; /&gt;
+        &lt;RatingInput
+                right=&quot;very large&quot;
+                left=&quot;very small&quot;
+                :response.sync=&quot;$magpie.measurements.portion&quot; /&gt;
+        &lt;RatingInput
+                right=&quot;very healthy&quot;
+                left=&quot;very unhealthy&quot;
+                :response.sync=&quot;$magpie.measurements.healthy&quot; /&gt;
+
+        &lt;Record
+                global
+                :data=&quot;{
+                 maxAppetite: 100,
+                 maxPortion: 100,
+                 maxHealthy: 100
+                }&quot;
+            /&gt;
+
+        &lt;button @click=&quot;$magpie.nextScreen()&quot;&gt;Submit&lt;/button&gt;
+    &lt;/Slide&gt;
+&lt;/Screen&gt;
+</code></pre>
+<h3 id="using-record-in-built-in-screens">Using Record in built-in screens</h3>
+<p>You can also use the <a href="https://reference.magpie-experiments.org/#record">Record</a> component in built-in screens. You only need to make sure
+to declare it inside one of the named slots, e.g. <code>#stimulus</code>. </p>
+<pre><code class="language-html">&lt;CompletionScreen ...&gt;
+    &lt;template #stimulus&gt;
+        &lt;Record
+                :data=&quot;{
+                 maxAppetite: 100,
+                 maxPortion: 100,
+                 maxHealthy: 100
+                }&quot;
+            /&gt;
+    &lt;/template&gt;
+&lt;/CompletionScreen&gt;
+</code></pre>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../00_built-in_screens/" class="btn btn-neutral float-left" title="Built-in screens"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../02_independent_variables/" class="btn btn-neutral float-right" title="Independent variables">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>MIT license</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../00_built-in_screens/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../02_independent_variables/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/prism.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/plugins/autoloader/prism-autoloader.min.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

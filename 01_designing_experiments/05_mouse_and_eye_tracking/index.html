@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Michael Franke" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Mouse and eye tracking - Magpie manual</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="https://cdn.jsdelivr.net/npm/prismjs@v1.x/themes/prism.css" rel="stylesheet" />
+        <link href="/assets/style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Mouse and eye tracking";
+        var mkdocs_page_input_path = "01_designing_experiments/05_mouse_and_eye_tracking.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Magpie manual
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://reference.magpie-experiments.org/">Reference ➡</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/02_basics/">Basics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/03_vue_js/">Vue.js</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/04_implementation_basics/">Implementation basics</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Designing Experiments</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../00_built-in_screens/">Built-in screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_custom_screens/">Custom screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_independent_variables/">Independent variables</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_interactive_and%20iterated_experiments/">Interactive experiments</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_progress_bar/">Progress bar</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Mouse and eye tracking</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#mouse-tracking">Mouse tracking</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#eye-tracking">Eye tracking</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#fullscreen">Fullscreen</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_canvas/">Canvas</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_synth/">Synthesizer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_examples/">Examples</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Server app</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../02_using_the_server_app/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../02_using_the_server_app/02_use/">Use</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Deploying experiments</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/01_configuration/">Deploy configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/03_recruitment_Prolific/">Recruitment via Prolific</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/05_hosting_on_github/">Hosting on GitHub</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/04_hosting_on_netlify/">Hosting on Netlify</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Misc</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../04_development/">Development</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../05_about/">About</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Magpie manual</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Designing Experiments</li>
+      <li class="breadcrumb-item active">Mouse and eye tracking</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/edit/master/docs/01_designing_experiments/05_mouse_and_eye_tracking.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="mouse-and-eye-tracking">Mouse and eye tracking</h1>
+<h2 id="mouse-tracking">Mouse tracking</h2>
+<p>Magpie can track mouse movements during trials.</p>
+<p>You can start collecting mouse tracking data by calling
+<a href="https://reference.magpie-experiments.org/#Mousetracking+start">$magpie.mousetracking.start()</a>.</p>
+<p>After the trial you can retrieve the tracking data using <a href="https://reference.magpie-experiments.org/#Mousetracking+getMouseTrack">$magpie.mousetracking.getMouseTrack()</a>.</p>
+<p>For convenience, you can also use <a href="https://reference.magpie-experiments.org/#mousetrackingstart">MousetrackingStart</a> in your
+custom screens to start a new mouse track once it is rendered. The component will be invisible to participants.</p>
+<h2 id="eye-tracking">Eye tracking</h2>
+<p>Magpie supports <a href="https://webgazer.cs.brown.edu">WebGazer</a>, a library that can track participants' eye movements
+via their webcam. Due to licensing issues we cannot bundle WebGazer with magpie, so you need to install it first using
+the following command in your terminal. (Note that WebGazer is licensed under the GNU Public License.)</p>
+<pre><code class="language-shell">npm install webgazer
+</code></pre>
+<p>Before you can record eye tracking data, WebGazer needs to be calibrated using
+<a href="https://reference.magpie-experiments.org/#eyetrackingcalibrationscreen">EyetrackingCalibrationScreen</a>. Afterwards, you can optionally
+test calibration using <a href="https://reference.magpie-experiments.org/#eyetrackingvlidationscreen">EyetrackingValidationScreen</a>.</p>
+<p>In a trial screen you can start collecting eyetracking data by calling <a href="https://reference.magpie-experiments.org/#Eyetracking+start">$magpie.eyetracking.start()</a>.</p>
+<p>After the trial you can retrieve the tracking data using <a href="https://reference.magpie-experiments.org/#Eyetracking+getEyeTrack">$magpie.eyetracking.getEyeTrack()</a>.</p>
+<p>For convenience, you may also use <a href="https://reference.magpie-experiments.org/#eyetrackingstart">EyetrackingStart</a> in your
+trial screens to start a new eye track once the component is rendered (it is invisible).</p>
+<h2 id="fullscreen">Fullscreen</h2>
+<p>For mouse and eye tracking it can be beneficial for the experiment to take up as much screen estate as possible.
+To this end you can use <a href="https://reference.magpie-experiments.org/#fullscreenstart">FullscreenStart</a> to automatically trigger
+fullscreen mode. Additionally, you may want to use the full screen width in your experiment, instead of the default box.
+This can be changed by setting the <code>wide</code> prop of the <a href="https://reference.magpie-experiments.org/#experiment">Experiment</a> component.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../04_progress_bar/" class="btn btn-neutral float-left" title="Progress bar"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../06_canvas/" class="btn btn-neutral float-right" title="Canvas">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>MIT license</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../04_progress_bar/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../06_canvas/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/prism.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/plugins/autoloader/prism-autoloader.min.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

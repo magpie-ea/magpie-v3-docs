@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Michael Franke" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Implementation basics - Magpie manual</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="https://cdn.jsdelivr.net/npm/prismjs@v1.x/themes/prism.css" rel="stylesheet" />
+        <link href="/assets/style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Implementation basics";
+        var mkdocs_page_input_path = "00_getting_started/04_implementation_basics.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Magpie manual
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://reference.magpie-experiments.org/">Reference ➡</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting started</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_basics/">Basics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_vue_js/">Vue.js</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Implementation basics</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#project-file-structure">Project file structure</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-experiment-component">The Experiment component</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-screen-components">The Screen components</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#magpie">$magpie</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#a-minimal-example">A minimal example</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Designing Experiments</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/00_built-in_screens/">Built-in screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/01_custom_screens/">Custom screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/02_independent_variables/">Independent variables</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/03_interactive_and%20iterated_experiments/">Interactive experiments</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/04_progress_bar/">Progress bar</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/05_mouse_and_eye_tracking/">Mouse and eye tracking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/06_canvas/">Canvas</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/07_synth/">Synthesizer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/10_examples/">Examples</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Server app</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../02_using_the_server_app/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../02_using_the_server_app/02_use/">Use</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Deploying experiments</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/01_configuration/">Deploy configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/03_recruitment_Prolific/">Recruitment via Prolific</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/05_hosting_on_github/">Hosting on GitHub</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/04_hosting_on_netlify/">Hosting on Netlify</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Misc</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../04_development/">Development</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../05_about/">About</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Magpie manual</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Getting started</li>
+      <li class="breadcrumb-item active">Implementation basics</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/edit/master/docs/00_getting_started/04_implementation_basics.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="implementation-basics">Implementation basics</h1>
+<p>If you are not familiar with Vue.js, first learn about the basics in <a href="00_getting_started/03_vue_js">Section Vue.js</a>.</p>
+<h3 id="project-file-structure">Project file structure</h3>
+<p>By default, a magpie project has the following file structure:</p>
+<pre><code class="language-gitignore"># top-level configuration files
+# these are usually not interesting
+.eslintrc.js
+.gitignore
+.prettierrc.js
+
+# These files are related to npm
+# and list the dependencies that we need to build and run our experiments
+package.json
+package-lock.json
+
+# This is the vue.js configuration
+# Usually you won't need to touch this file
+vue.config.js
+
+# This is where npm installs the dependencies of your project
+# You usually don't need to look in here
+node_modules/
+
+# Files for including in your experiment 
+public/
+  # your image files
+  images/
+  # your video files
+  video/
+  # your audio files
+  audio/
+
+# Data (e.g.,csv files), with information about how to
+# realize individual trials, e.g., which pictures to show etc.
+trials/
+
+# The source code that realizes your experiment
+# The main work happens here
+src/
+  # magpie-specific configuration
+  magpie.config.js
+  # set-up code for Vue.js, usually you don't need to touch this
+  main.js
+  # The main file for your experiment.
+  App.vue
+
+</code></pre>
+<h3 id="the-experiment-component">The <code>Experiment</code> component</h3>
+<p><img src="../../images/getting_started/experiments_schema.png" alt="Experiments schema" /></p>
+<p>The structure of the component tree resembles the above conceptual schema of an experiment, using screens and slides, discussed in Section <a href="/00_getting_started/02_basics/#screens-slides">Screens &amp; Slides</a>.</p>
+<p>The root component of the component tree  will always be the one in file <code>App.vue</code> in your project <code>src</code> directory. 
+The top-most component in the <code>&lt;template&gt;</code> section of your <code>App.vue</code> should be an <a href="https://reference.magpie-experiments.org/#experiment">Experiment</a> component, which initializes magpie and makes sure you can use all magpie functionality in your experiment.</p>
+<pre><code class="language-html">&lt;template&gt;
+    &lt;Experiment&gt;
+
+
+    &lt;/Experiment&gt;
+&lt;/template&gt;
+</code></pre>
+<h3 id="the-screen-components">The <code>Screen</code> components</h3>
+<p>Below the <code>Experiment</code> component, you define your screens. You can use ready-made screens, which magpie supplies for convenience, such as the <code>InstructionsScreen</code>, but you can also use the flexible <a href="https://reference.magpie-experiments.org/#screen">Screen</a> component to build your own custom screens.
+For a list of available ready-made screens see <a href="https://reference.magpie-experiments.org/#screens">here</a>.</p>
+<pre><code class="language-html">&lt;template&gt;
+    &lt;Experiment&gt;
+
+        &lt;InstructionScreen :title=&quot;'Welcome'&quot;&gt;
+          &lt;!-- ... --&gt;
+        &lt;/InstructionScreen&gt;
+
+        &lt;Screen&gt;
+            &lt;!-- ... --&gt;
+        &lt;/Screen&gt;
+
+        &lt;Screen&gt;
+            &lt;!-- ... --&gt;
+        &lt;/Screen&gt;
+
+        &lt;!-- ... --&gt;
+
+    &lt;/Experiment&gt;
+&lt;/template&gt;
+</code></pre>
+<h3 id="magpie">$magpie</h3>
+<p>Magpie also supplies a magic variable called <a href="https://reference.magpie-experiments.org/#Magpie">$magpie</a>, which gives you
+access to many utility functions. These include methods to change slides and screens, mouse and eye tracking as well as a
+messaging socket to communicate with other running sessions of the same experiment. It is always available as a variable in all components.</p>
+<h2 id="a-minimal-example">A minimal example</h2>
+<p>This is a simple example of how your experiment code could look like. The following experiment implements three tasks
+presenting an image and a question with a rating slider. The details of this code will become clear after reading the next sections.</p>
+<pre><code class="language-html">&lt;template&gt;
+  &lt;!-- The title prop will be used for the browser tab title --&gt;
+  &lt;Experiment title=&quot;magpie demo&quot;&gt;
+
+      &lt;!-- This is the welcome screen --&gt;
+      &lt;InstructionScreen :title=&quot;'Welcome'&quot;&gt;
+        This is a sample introduction screen.
+        &lt;br /&gt;
+        &lt;br /&gt;
+        This screen welcomes the participant and gives general information about
+        the experiment.
+        &lt;br /&gt;
+        &lt;br /&gt;
+        This mock up experiment is a showcase of the functionality of magpie.
+      &lt;/InstructionScreen&gt;
+
+      &lt;!-- We iterate over our experiment trials --&gt;
+      &lt;template v-for=&quot;(rating_task, i) in sliderRating&quot;&gt;
+        &lt;!-- and display a screen with a slider rating task
+             using the built-in SliderScreen component --&gt;
+        &lt;SliderScreen
+            :key=&quot;i&quot;
+            :left=&quot;rating_task.optionLeft&quot;
+            :right=&quot;rating_task.optionRight&quot;&gt;
+            &lt;template #stimulus&gt;
+                &lt;!-- Here we populate the stimulus slot with an image stimulus --&gt;
+                &lt;img :src=&quot;rating_task.picture&quot; /&gt;
+            &lt;/template&gt;
+        &lt;/SliderScreen&gt;
+      &lt;/template&gt;
+
+      &lt;!-- This screen will ask some optional questions about the
+           participant's background, like age, gender etc. --&gt;
+      &lt;PostTestScreen /&gt;
+
+      &lt;!-- While setting your experiment mode to 'debug' in the magpie config
+       this screen will show the results of the current experiment directly. Once you switch to directLink or prolific
+       this screen will submit the results to your magpie backend --&gt;
+      &lt;SubmitResultsScreen /&gt;
+  &lt;/Experiment&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  name: 'App',
+  data() {
+    return {
+      sliderRating,
+    };
+  }
+};
+
+// Here we define the independent variables for our experiment
+// we could also use a separate csv file for this purpose
+
+const sliderRating = [
+  {
+    picture: 'images/question_mark_02.png',
+    question: 'How are you today?',
+    optionLeft: 'good',
+    optionRight: 'bad'
+  },
+  {
+    picture: 'images/question_mark_01.png',
+    question: &quot;What is the weather like?&quot;,
+    optionLeft: 'good',
+    optionRight: 'bad'
+  },
+  {
+    QUD: 'Here is a sentence that stays on the screen from the very beginning',
+    picture: 'images/question_mark_03.jpg',
+    question: &quot;How was your breakfast?&quot;,
+    optionLeft: 'good',
+    optionRight: 'bad'
+  }
+];
+&lt;/script&gt;
+
+</code></pre>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../03_vue_js/" class="btn btn-neutral float-left" title="Vue.js"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../01_designing_experiments/00_built-in_screens/" class="btn btn-neutral float-right" title="Built-in screens">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>MIT license</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../03_vue_js/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../01_designing_experiments/00_built-in_screens/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/prism.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/plugins/autoloader/prism-autoloader.min.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Michael Franke" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Use - Magpie manual</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="https://cdn.jsdelivr.net/npm/prismjs@v1.x/themes/prism.css" rel="stylesheet" />
+        <link href="/assets/style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Use";
+        var mkdocs_page_input_path = "02_using_the_server_app/02_use.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Magpie manual
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://reference.magpie-experiments.org/">Reference ➡</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/02_basics/">Basics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/03_vue_js/">Vue.js</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/04_implementation_basics/">Implementation basics</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Designing Experiments</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/00_built-in_screens/">Built-in screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/01_custom_screens/">Custom screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/02_independent_variables/">Independent variables</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/03_interactive_and%20iterated_experiments/">Interactive experiments</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/04_progress_bar/">Progress bar</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/05_mouse_and_eye_tracking/">Mouse and eye tracking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/06_canvas/">Canvas</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/07_synth/">Synthesizer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/10_examples/">Examples</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Server app</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Use</a>
+    <ul class="current">
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Deploying experiments</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/01_configuration/">Deploy configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/03_recruitment_Prolific/">Recruitment via Prolific</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/05_hosting_on_github/">Hosting on GitHub</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../03_deploying_experiments/04_hosting_on_netlify/">Hosting on Netlify</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Misc</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../04_development/">Development</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../05_about/">About</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Magpie manual</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Server app</li>
+      <li class="breadcrumb-item active">Use</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/edit/master/docs/02_using_the_server_app/02_use.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <p>This section documents the server program.</p>
+<h2 id="username-and-password-for-authentication">Username and password for authentication</h2>
+<p>The app now comes with <a href="https://en.wikipedia.org/wiki/Basic_access_authentication">Basic access Authentication</a>. The username and password are set under <code>config :magpie, :authentication</code>.</p>
+<p>For local development, the default username is <code>default</code> and the default password is <code>password</code>. You may change it in <code>dev.exs</code>.</p>
+<p>If you're deploying on Gigalixir/fly.io, be sure to set environment variables <code>AUTH_USERNAME</code> and <code>AUTH_PASSWORD</code>. Refer to the "Deploying the server" section below for detailed instructions.</p>
+<h2 id="experiments">Experiments</h2>
+<h3 id="experiment-creation">Experiment creation</h3>
+<p>One can create a new experiment with the <code>New</code> button from the user interface. The experiment name and author are mandatory fields. You can create multiple experiments with the same name + author combination. The unique identifier generated by the database itself will differentiate them.</p>
+<p>After an experiment is created, you can see its ID in the main user interface. Use this ID for results submission and retrieval.</p>
+<h3 id="dynamic-experiments">Dynamic experiments</h3>
+<p>Dynamic experiments are now supported via <a href="https://hexdocs.pm/phoenix/channels.html">Phoenix Channels</a>.</p>
+<p>In a dynamic experiment, there is some sort of dependency between different generations. For example, the experiment might be iterative, in that the input of the next generation will be the output of the previous generation (e.g. iterated narration). Or the experiment might be interactive, in that multiple participants need to be present simultaneously to perform a task (e.g. a game of chess).</p>
+<p>Each participant will be assigned a unique <code>&lt;chain-nr, variant-nr, generation-nr, player-nr&gt;</code> identifier, so that such dependencies could be made explicit.</p>
+<p>The server is responsible for broadcasting messages between the participants. To make the backend as generic as possible, the specific interpretation and handling of the messages depend on the frontend client. For examples of frontends of dynamic experiments, please refer to: <a href="https://github.com/magpie-ea/color-reference/">1</a> and <a href="https://github.com/magpie-ea/iterated-experiment-example">2</a>.</p>
+<p>To create such an experiment, you need to specify the total number of chains, variants, and generations. Any positive integer is allowed.</p>
+<p>The identifiers will be assigned incrementally in the order of <code>player-nr</code> -&gt; <code>variant-nr</code> -&gt; <code>chain-nr</code> -&gt; <code>generation-nr</code>. Assuming the <code>&lt;num-chains, num-variants, num-generations, num-players&gt;</code> tuple is specified as <code>&lt;2, 3, 10, 2&gt;</code> at experiment creation, the participant who joins after the participant <code>&lt;1, 1, 1, 1&gt;</code> will be assigned the identifier <code>&lt;1, 1, 1, 2&gt;</code>, the participant who joins after <code>&lt;2, 1, 2, 2&gt;</code> will be assigned the identifier <code>&lt;2, 2, 2, 1&gt;</code>, etc.</p>
+<p>A chain will reach its end when all generations have been submitted. The total number of expected participants is <code>num-chains * num-variants * num-generations * num-players</code>. For example, an iterated narration experiment might have 10 chains, 1 variant, 20 generations, 1 player (per round, since the experiment is not interactive), meaning that a total of 200 participants will be recruited.</p>
+<p>Detailed descriptions can also be found at the experiment creation page.</p>
+<h3 id="editing-an-experiment">Editing an experiment</h3>
+<p>You can edit an experiment after its creation. However, note that at the moment the specifications of a complex experiment are not editable after experiment creation. You may create a new experiment instead.</p>
+<h3 id="deactivating-an-experiment">Deactivating an experiment</h3>
+<p>Once you don't want to receive any new submissions for a particular experiment, you can disable it via the edit interface by clicking on the <code>Edit</code> button.</p>
+<h3 id="experiment-result-submission-via-http-post">Experiment Result submission via HTTP POST</h3>
+<p>The server expects to receive a JSON <strong>array</strong> as the set of experiment results, via HTTP POST, at the address <code>{SERVER_ADDRESS}/api/submit_experiment/:id</code>, where <code>:id</code> is the unique experiment ID shown in the main user interface.</p>
+<p>All objects of the array should contain a set of identical keys. Each object normally stands for one trial in the experiment, together with any additional information that is not associated with a particular trial, for example, the native language spoken by the participant.</p>
+<p>Note that to <a href="https://stackoverflow.com/questions/12693947/jquery-ajax-how-to-send-json-instead-of-querystring">POST a JSON object correctly</a>,
+one needs to specify the <code>Content-Type</code> header as <code>application/json</code>, and use <code>JSON.stringify</code> to encode the data first.</p>
+<p>Note that <code>crossDomain: true</code> is needed since the server domain will likely be different to the domain where the experiment is presented to the participant.</p>
+<h3 id="experiment-results-submission-via-phoenix-channels">Experiment results submission via Phoenix Channels</h3>
+<p>Since the client maintains a socket connection with the server in dynamic experiments, the submissions in such experiments are also expected to be performed via the socket. The server expects a <code>"submit_results"</code> message with a payload containing the <code>"results"</code> key. Examples: <a href="https://github.com/magpie-ea/color-reference/">1</a> and <a href="https://github.com/magpie-ea/iterated-experiment-example">2</a>.</p>
+<h3 id="experiment-results-retrieval-as-csv">Experiment results retrieval as CSV</h3>
+<p>Just press the button to the right of each row in the user interface.</p>
+<h3 id="experiment-results-retrieval-as-json">Experiment results retrieval as JSON</h3>
+<p>For some experiments, it might helpful to fetch and use data collected from previous experiment submissions in order to dynamically generate future trials. The _magpie backend now provides this functionality.</p>
+<p>For each experiment, you can specify the keys that should be fetched in the "Edit Experiment" user interface on the server app. Then, with a HTTP GET call to the <code>retrieve_experiment</code> endpoint, specifying the experiment ID, you will be able to get a JSON object that contains the results of that experiment so far.</p>
+<p><code>{SERVER_ADDRESS}/api/retrieve_experiment/:id</code></p>
+<p>A <a href="https://jsfiddle.net/SZJX/dp8ewnfx/">minimal example</a> of frontend code using jQuery:</p>
+<pre><code class="language-javascript">$.ajax({
+  type: 'GET',
+  url: 'https://magpie-test.gigalixirapp.com//api/retrieve_experiment/1',
+  crossDomain: true,
+  success: function(responseData, textStatus, jqXHR) {
+    console.table(responseData);
+  }
+});
+</code></pre>
+<h2 id="custom-data-records">Custom Data Records</h2>
+<p>Sometimes, it might be desirable to store custom data records on the server and later retrieve them for experiments, similar to the dynamic retrieval of previous experiment results. Now there is also an interface for it.</p>
+<p>The type of each record is also JSON array of objects.</p>
+<h3 id="uploading-a-data-record">Uploading a data record</h3>
+<p>The data record can be either:</p>
+<ul>
+<li>A CSV file containing the data to be stored in this record. The first row will be treated as the headers (keys). The file must have <code>.csv</code> extension.</li>
+<li>A JSON array of objects. The file must have <code>.json</code> extension.</li>
+</ul>
+<p>The file can be chosen in the browser via the upload button.</p>
+<p>If a data record is edited and a new file is uploaded, the old record will be overwritten.</p>
+<h3 id="retrieval-of-data-records">Retrieval of data records</h3>
+<p>Similar to experiment results, the data records can also be retrieved either as a CSV file via the browser or a JSON file via the API.</p>
+<p>The JSON retrieval address is</p>
+<p><code>{SERVER_ADDRESS}/api/retrieve_custom_record/:id</code></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../01_installation/" class="btn btn-neutral float-left" title="Installation"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../03_deploying_experiments/01_configuration/" class="btn btn-neutral float-right" title="Deploy configuration">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>MIT license</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../01_installation/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../03_deploying_experiments/01_configuration/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/prism.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/plugins/autoloader/prism-autoloader.min.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

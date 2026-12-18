@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Michael Franke" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Development - Magpie manual</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link href="https://cdn.jsdelivr.net/npm/prismjs@v1.x/themes/prism.css" rel="stylesheet" />
+        <link href="/assets/style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Development";
+        var mkdocs_page_input_path = "04_development.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Magpie manual
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://reference.magpie-experiments.org/">Reference ➡</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../00_getting_started/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../00_getting_started/02_basics/">Basics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../00_getting_started/03_vue_js/">Vue.js</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../00_getting_started/04_implementation_basics/">Implementation basics</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Designing Experiments</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_designing_experiments/00_built-in_screens/">Built-in screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_designing_experiments/01_custom_screens/">Custom screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_designing_experiments/02_independent_variables/">Independent variables</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_designing_experiments/03_interactive_and%20iterated_experiments/">Interactive experiments</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_designing_experiments/04_progress_bar/">Progress bar</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_designing_experiments/05_mouse_and_eye_tracking/">Mouse and eye tracking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_designing_experiments/06_canvas/">Canvas</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_designing_experiments/07_synth/">Synthesizer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_designing_experiments/10_examples/">Examples</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Server app</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_using_the_server_app/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_using_the_server_app/02_use/">Use</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Deploying experiments</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_deploying_experiments/01_configuration/">Deploy configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_deploying_experiments/03_recruitment_Prolific/">Recruitment via Prolific</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_deploying_experiments/05_hosting_on_github/">Hosting on GitHub</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_deploying_experiments/04_hosting_on_netlify/">Hosting on Netlify</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Misc</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Development</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#workflow">Workflow</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#1-source-files">(1) Source files</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#2-build-the-docs">(2) Build the docs</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#option-1-build-the-reference-documentation-while-developing">Option 1: Build the reference documentation while developing</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#option-2-make-changes-to-the-files-and-then-build-the-reference-documentation">Option 2: Make changes to the files and then build the reference documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#3-develop-experiments-with-your-local-version-of-magpie-base">(3) Develop experiments with your local version of magpie-base</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#4-merge-into-master">(4) Merge into master</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#5-publish-to-npm">(5) Publish to npm</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_about/">About</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Magpie manual</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Misc</li>
+      <li class="breadcrumb-item active">Development</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/edit/master/docs/04_development.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="development">Development</h1>
+<p>To get the development version of the magpie package, clone this repository and install the dependencies by running <code>npm install</code> in the terminal.</p>
+<h3 id="workflow">Workflow</h3>
+<p>branches:</p>
+<ul>
+<li>master - Current stable version.</li>
+<li>development - Development version. This is where new features or bug fixes are pushed. When the version is stable, the branch is merged into master.</li>
+</ul>
+<h4 id="1-source-files">(1) Source files</h4>
+<ul>
+<li><code>lib</code> contains the Command Line interface as well as the scaffolding files for new magpie projects</li>
+<li><code>src/</code> contains the main source code<ul>
+<li><code>docs.md</code> Each component folder contains a docs.md which will be prepended to the reference for that section</li>
+<li><code>API.md</code> This file is created automatically from the JavaScript source files</li>
+</ul>
+</li>
+<li><code>styleguidist/</code> contains the initialization code for the reference documentation</li>
+<li><code>styleguidist.config.js</code> contains the configuration for the reference documentation</li>
+</ul>
+<h4 id="2-build-the-docs">(2) Build the docs</h4>
+<h5 id="option-1-build-the-reference-documentation-while-developing">Option 1: Build the reference documentation while developing</h5>
+<p>Use <code>npm run docs</code> command from the <code>magpie-base</code> folder to start a process which watches for changes in the files in <code>src</code> and makes a fully built version of the docs available on your local machine.</p>
+<h5 id="option-2-make-changes-to-the-files-and-then-build-the-reference-documentation">Option 2: Make changes to the files and then build the reference documentation</h5>
+<p>Run <code>npm run docs:build</code> from the <code>magpie-base</code> folder. This command outputs the reference docs in the styleguide folder.</p>
+<h4 id="3-develop-experiments-with-your-local-version-of-magpie-base">(3) Develop experiments with your local version of magpie-base</h4>
+<p>In order to install your local version of magpie-base in a magpie project without publishing it first...</p>
+<ol>
+<li>Run <code>npm link</code> in the folder <code>magpie-base</code></li>
+<li>Go to your project folder</li>
+<li>Run <code>npm install</code></li>
+<li>Run <code>npm link magpie-base</code> to install the version of magpie-base that you just ran <code>npm link</code> in.</li>
+</ol>
+<h4 id="4-merge-into-master">(4) Merge into master</h4>
+<ul>
+<li>include a changelog information in the README</li>
+<li>merge to master</li>
+<li><a href="https://docs.npmjs.com/about-semantic-versioning">update the version of magpie</a> in <code>package.json</code></li>
+</ul>
+<h4 id="5-publish-to-npm">(5) Publish to npm</h4>
+<p>Run <code>npm publish</code> from the <code>magpie-base</code> folder to publish the new version of magpie.</p>
+<p>No build step is required before publishing.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../03_deploying_experiments/04_hosting_on_netlify/" class="btn btn-neutral float-left" title="Hosting on Netlify"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../05_about/" class="btn btn-neutral float-right" title="About">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>MIT license</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../03_deploying_experiments/04_hosting_on_netlify/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../05_about/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/prism.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/plugins/autoloader/prism-autoloader.min.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

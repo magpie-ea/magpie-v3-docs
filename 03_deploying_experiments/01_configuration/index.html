@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Michael Franke" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Deploy configuration - Magpie manual</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="https://cdn.jsdelivr.net/npm/prismjs@v1.x/themes/prism.css" rel="stylesheet" />
+        <link href="/assets/style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Deploy configuration";
+        var mkdocs_page_input_path = "03_deploying_experiments/01_configuration.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Magpie manual
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://reference.magpie-experiments.org/">Reference ➡</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/02_basics/">Basics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/03_vue_js/">Vue.js</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../00_getting_started/04_implementation_basics/">Implementation basics</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Designing Experiments</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/00_built-in_screens/">Built-in screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/01_custom_screens/">Custom screens</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/02_independent_variables/">Independent variables</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/03_interactive_and%20iterated_experiments/">Interactive experiments</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/04_progress_bar/">Progress bar</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/05_mouse_and_eye_tracking/">Mouse and eye tracking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/06_canvas/">Canvas</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/07_synth/">Synthesizer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../01_designing_experiments/10_examples/">Examples</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Server app</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../02_using_the_server_app/01_installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../02_using_the_server_app/02_use/">Use</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Deploying experiments</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Deploy configuration</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#changing-deploy-information">Changing deploy information</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_recruitment_Prolific/">Recruitment via Prolific</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_hosting_on_github/">Hosting on GitHub</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_hosting_on_netlify/">Hosting on Netlify</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Misc</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../04_development/">Development</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../05_about/">About</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Magpie manual</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Deploying experiments</li>
+      <li class="breadcrumb-item active">Deploy configuration</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/edit/master/docs/03_deploying_experiments/01_configuration.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="deploy-configuration">Deploy Configuration</h1>
+<p>The deployment method determines how to ship your experiment to your participants (if at all)
+and how to process its data. For development, you will want to use the <code>debug</code> mode, which
+shows the data collected from the current execution of the experiment in the browser at the end
+of the experiment. </p>
+<p>To actually collect data from participants, magpie uses the magpie server app
+to store the data in a database (and possibly to manage allocation of participants to
+different variants of your experiment). You therefore need to have a running instance of the server app, either online or locally, as described in <a href="/02_using_the_server_app/01_installation/">the server app section on installation</a>.</p>
+<p>There are two deployment modes to collect data via the magpie server app:</p>
+<ol>
+<li>The <code>directLink</code> mode allows participants to work on your experiment simply by following a link.</li>
+<li>The <code>Prolific</code> mode is used to recruit participants via <a href="https://prolific.ac">Prolific</a>.</li>
+</ol>
+<p>Both methods require that you have initialized a database on the magpie server app, as described <a href="/02_using_the_server_app/02_use/">here</a>. You need the <code>experimentId</code> (a running number) which the server app creates for your experiment, as well as the URL (possibly local) of your experiment.</p>
+<p>Unless you run your experiment strictly locally on your own (lab) computer(s), you also need to
+launch the experiment as a website on some hosting service. A possibility for doing so is
+described in the section on <a href="/03_deploying_experiments/02_hosting_on_netlify/">hosting on Netlify</a>.</p>
+<h2 id="changing-deploy-information">Changing deploy information</h2>
+<p>Deployment information is defined in <code>magpie.config.js</code>, as shown below:</p>
+<pre><code class="language-javascript">export default {
+    // Either 'debug', 'directLink' or 'prolific'
+    // While set to 'debug', the SubmitResultsScreen will not submit any results to your backend
+    // and will instead show them directly on screen for debugging
+    mode: 'debug',
+
+    experimentId: 'INSERT_A_NUMBER',
+    serverUrl: 'https://magpie-demo.herokuapp.com/',
+    socketUrl: 'wss://magpie-demo.herokuapp.com/socket',
+    contactEmail: 'test@example.com',
+
+    // this will be used in prolific mode
+    completionUrl: 'https://...',
+
+    // set the interface language of magpie built-in components
+    // currently only
+    // - en
+    // - de
+    language: 'en',
+};
+</code></pre>
+<p>None of these fields matter for the <code>debug</code> mode. But for any of the other modes, you should specify appropriate information to the following fields:</p>
+<ul>
+<li><code>contactEmail</code> should contain an appropriate email address which will be displayed in an alert box in case of errors, so your participants can directly reach out to you.</li>
+<li><code>experimentId</code> must contain the ID the magpie server app provided for your experiment when created it online (see the <a href="/02_using_the_server_app/02_use/#creating-new-experiments">section on server app use</a> for more information).</li>
+<li><code>serverUrl</code> is the URL (possibly local) to your server app instance which handles the data (see the <a href="/02_using_the_server_app/02_use/#creating-new-experiments">section on server app use</a> for more information).</li>
+<li><code>completionUrl</code> is only necessary if you use the <code>Prolific</code> deploy mode. In that case you need to enter here the return URL given to you when you create your experiment on the Prolific website (see information below).</li>
+<li><code>language</code> can be set to match the locale of your participants, so magpie built-in components are translated into the locale of your participants.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../02_using_the_server_app/02_use/" class="btn btn-neutral float-left" title="Use"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../03_recruitment_Prolific/" class="btn btn-neutral float-right" title="Recruitment via Prolific">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>MIT license</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/magpie-ea/magpie-v3-docs/" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../../02_using_the_server_app/02_use/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../03_recruitment_Prolific/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/prism.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/prismjs@v1.x/plugins/autoloader/prism-autoloader.min.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
